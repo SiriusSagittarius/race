@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070914">
+    <title>Neon Apex - Arcade Race</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Arcade racing</p>
+            <h1>Neon Apex</h1>
+          </div>
+        </div>
+        <div class="shortcut">
+          <kbd>P</kbd>
+          <span>Pause</span>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="dashboard" aria-label="Spielstatistik">
+          <article class="stat speed">
+            <span class="stat-label">Tempo</span>
+            <strong id="speed">0</strong>
+            <small>km/h</small>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Strecke</span>
+            <strong id="distance">0</strong>
+            <small>m</small>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Punkte</span>
+            <strong id="score">0</strong>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Rekord</span>
+            <strong id="bestScore">0</strong>
+          </article>
+          <article class="meter-card">
+            <div class="meter-head">
+              <span>Nitro</span>
+              <strong id="nitroText">60%</strong>
+            </div>
+            <div class="meter">
+              <span id="nitroBar"></span>
+            </div>
+          </article>
+          <article class="health-card">
+            <span class="stat-label">Karosserie</span>
+            <strong id="health">3 / 3</strong>
+          </article>
+        </section>
+
+        <section class="race-stage">
+          <canvas id="gameCanvas" width="1280" height="720" aria-label="Rennstrecke"></canvas>
+
+          <div class="screen active" id="startScreen">
+            <p class="eyebrow">Night circuit / endless run</p>
+            <h2>&Uuml;berhole den Verkehr.</h2>
+            <p class="intro">Sammle Energiezellen, z&uuml;nde Nitro und fahre so weit wie m&ouml;glich, bevor dein Wagen ausf&auml;llt.</p>
+            <div class="controls-guide">
+              <div><kbd>W</kbd><kbd>&uarr;</kbd><span>Gas</span></div>
+              <div><kbd>A</kbd><kbd>D</kbd><span>Lenken</span></div>
+              <div><kbd>S</kbd><kbd>&darr;</kbd><span>Bremsen</span></div>
+              <div><kbd>Space</kbd><span>Nitro</span></div>
+            </div>
+            <button class="primary" id="startButton">Rennen starten</button>
+          </div>
+
+          <div class="screen" id="pauseScreen" hidden>
+            <p class="eyebrow">Boxenstopp</p>
+            <h2>Pausiert</h2>
+            <button class="primary" id="resumeButton">Weiterfahren</button>
+          </div>
+
+          <div class="screen" id="gameOverScreen" hidden>
+            <p class="eyebrow">Rennen beendet</p>
+            <h2>Totalschaden</h2>
+            <div class="results">
+              <p><span>Punkte</span><strong id="finalScore">0</strong></p>
+              <p><span>Strecke</span><strong id="finalDistance">0 m</strong></p>
+            </div>
+            <button class="primary" id="restartButton">Nochmal fahren</button>
+          </div>
+
+          <div class="countdown" id="countdown" hidden aria-live="polite"></div>
+
+          <nav class="touch-controls" aria-label="Touch-Steuerung">
+            <div class="touch-pair">
+              <button data-action="left" aria-label="Links lenken">&larr;</button>
+              <button data-action="right" aria-label="Rechts lenken">&rarr;</button>
+            </div>
+            <div class="touch-pair action">
+              <button data-action="brake" aria-label="Bremsen">Bremse</button>
+              <button data-action="accelerate" aria-label="Gas geben">Gas</button>
+              <button class="boost" data-action="boost" aria-label="Nitro aktivieren">Nitro</button>
+            </div>
+          </nav>
+        </section>
+      </main>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
